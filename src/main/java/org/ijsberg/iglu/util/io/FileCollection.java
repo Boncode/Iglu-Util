@@ -30,7 +30,9 @@ public interface FileCollection {
 
     byte[] getFileContents(String fileName) throws IOException;
 
-    String getFileContentsAsString(String fileName) throws IOException;
+	FileData getFileData(String fileName) throws IOException;
+
+	String getFileContentsAsString(String fileName) throws IOException;
 
 	boolean containsFile(String fileName);
 

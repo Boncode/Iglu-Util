@@ -27,12 +27,16 @@ import org.ijsberg.iglu.util.misc.Line;
 import org.ijsberg.iglu.util.misc.StringSupport;
 
 import java.io.*;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystem;
 import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.nio.file.attribute.FileTime;
+import java.time.Instant;
 import java.util.*;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
@@ -1538,5 +1542,19 @@ public abstract class FileSupport {
 
 	public static ZipFile loadZipFile(String fileName) throws IOException {
 		return loadZipFile(new File(fileName));
+	}
+
+	public static Instant getFileCreationDate(String path) {
+		return getFileCreationDate(new File(path));
+	}
+
+    public static Instant getFileCreationDate(File file) {
+		try {
+			BasicFileAttributes attr = Files.readAttributes(file.toPath(), BasicFileAttributes.class);
+			FileTime fileTime = attr.creationTime();
+			return fileTime.toInstant();
+		} catch (IOException ex) {
+			throw new ResourceException("Error while trying to read file creation date: " + file.getName(), ex);
+		}
 	}
 }

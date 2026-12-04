@@ -32,6 +32,10 @@ public class VirtualFileCollection implements FileCollection {
         return fileContentsByName.get(convertedFileName);
     }
 
+    public FileData getFileData(String fileName) {
+        return new FileData(fileName);
+    }
+
     @Override
     public String getFileContentsAsString(String fileName) throws IOException {
         return new String(getFileContents(fileName));
