@@ -135,6 +135,6 @@ public class NumberSupport {
     }
 
     public static <T extends Number> boolean isLargerThan(T a, T b, Double maxDelta) {
-        return Math.abs(a.doubleValue() - b.doubleValue()) > maxDelta;
+        return a.doubleValue() - b.doubleValue() > maxDelta;
     }
 }

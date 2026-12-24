@@ -10,4 +10,11 @@ public class NumberSupportTest extends TestCase {
         assertFalse(NumberSupport.isLargerThan(a, b, .00001d));
 
     }
+
+    public void testIsLargerThanConsidersDirection() {
+        double a = 5.55;
+        double b = 4.44;
+        assertTrue(NumberSupport.isLargerThan(a, b, .00001d));
+        assertFalse(NumberSupport.isLargerThan(b, a, .00001d));
+    }
 }
